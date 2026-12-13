@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#fffdf8">
+<meta name="description" content="从手边的食材开始，找一道菜，搭一顿饭。">
+<title>余味 · 冰箱里的下一餐</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="manifest" href="./app.webmanifest">
+<link rel="apple-touch-icon" href="./assets/touch-180.png">
+<meta name="apple-mobile-web-app-title" content="余味">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/wok.webp" as="image">
+</head>
+<body>
+<header><div class="wrap bar"><button class="brand" data-go="home" aria-label="余味首页"><img src="assets/mark.svg" alt="">余味</button><nav aria-label="主导航"></nav><button class="quick-search" data-go="search" aria-label="搜索菜谱"></button>
+<div class="tools"><button class="shop" data-go="basket" aria-label="采购清单"></button><button class="avatar" aria-label="厨房设置与说明" data-go="settings" title="厨房设置与说明">
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#FFE498"/><g transform="rotate(8 24 24)" stroke="#4d3222" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 46q1-10 13-10t13 10" fill="#e9682d"/><path d="M12 26q-2-11 11-11t13 12c5 5 1 13-11 13S7 34 12 26Z" fill="#fff4db"/><path d="M12 25q-1-9 8-8l-2 3 3-1-2 4-5 3Z" fill="#392719"/><path d="M14 22l-1-6C3 15 8 4 16 9c1-8 14-6 14 0 9-4 13 9 4 10l-2 5q-8-3-18-2Z" fill="#fffdf7"/><path d="M19 28v1m11-2v1m-7 4q2 3 5 0" stroke-width="2.2"/><path d="M16 32h2m13-1h2" stroke="#ec8967" stroke-width="3"/></g></svg>
+</button></div></div></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><span>余味 · 冰箱里的下一餐</span><button data-go="settings">使用说明</button><button data-go="demo">恢复示例食材</button><span class="notice">AI生成</span></footer>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.mjs"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => console.warn('当前无法启用离线浏览'))
+  })
+}
+</script>
+</body>
+</html>
